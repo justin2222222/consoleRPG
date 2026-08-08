@@ -61,6 +61,7 @@ add_executable(consoleGame
     src/gameManager.cpp
     src/drawing.cpp
     src/definitions.cpp
+    src/combatAI.cpp
 )
 
 # 6. Include mappen toevoegen

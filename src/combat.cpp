@@ -17,9 +17,9 @@ int burnTimer = 0;
             printw("turn: %i \n", turnCounter);
             refresh();
             combatTurn();
-            if (playerCurrentHP <= 0 || currentCombatEnemyCurrentHP <= 0)
+            if (gm.playerCurrentHP <= 0 || gm.currentCombatEnemyCurrentHP <= 0)
             {
-                if (playerCurrentHP >= 1)
+                if (gm.playerCurrentHP >= 1)
                 {
                     printw("You have succesfully defeated the enemy!\n");
                     refresh();
@@ -50,7 +50,7 @@ int burnTimer = 0;
         int randomEnemy = util.seedIteration(gm.availableEnemies.size());
         gm.currentCombatEnemy = *gm.availableEnemies[randomEnemy];
 
-        currentCombatEnemyCurrentHP = gm.currentCombatEnemy.hpMax;
+        gm.currentCombatEnemyCurrentHP = gm.currentCombatEnemy.hpMax;
         printw("your current enemy is: %s. \n", gm.availableEnemies[randomEnemy]->name.c_str());
         refresh();
     }
@@ -60,35 +60,35 @@ int burnTimer = 0;
         bool playerBlocking = false;
         playerCombatTurn(playerBlocking);
 
-        if (currentCombatEnemyCurrentHP <= 0)
+        if (gm.currentCombatEnemyCurrentHP <= 0)
         {
-            currentCombatEnemyCurrentHP = 0;
+            gm.currentCombatEnemyCurrentHP = 0;
             printw("The enemy is dead!\n");
 
             printw("You received %i gold! \n", gm.currentCombatEnemy.goldReward);
-            playerCurrentGold = playerCurrentGold + gm.currentCombatEnemy.goldReward;
-            printw("You now have %i gold! \n", playerCurrentGold);
+            gm.playerCurrentGold = gm.playerCurrentGold + gm.currentCombatEnemy.goldReward;
+            printw("You now have %i gold! \n", gm.playerCurrentGold);
             refresh();
             return;
         }
 
-        printw("The enemy has %i HP left.\n", currentCombatEnemyCurrentHP);
+        printw("The enemy has %i HP left.\n", gm.currentCombatEnemyCurrentHP);
         if (playerBlocking == true)
         {
             printw("The %s attacks you for %i damage.\n", gm.currentCombatEnemy.name.c_str(), gm.currentCombatEnemy.attack / 2);
             refresh();
 
-            playerCurrentHP -= gm.currentCombatEnemy.attack / 2;
+            gm.playerCurrentHP -= gm.currentCombatEnemy.attack / 2;
         }
         else 
         {
             printw("The %s attacks you for %i damage.\n", gm.currentCombatEnemy.name.c_str(), gm.currentCombatEnemy.attack);
             refresh();
 
-            playerCurrentHP -= gm.currentCombatEnemy.attack;
+            gm.playerCurrentHP -= gm.currentCombatEnemy.attack;
         }
 
-        printw("you have %i HP left.\n", playerCurrentHP);
+        printw("you have %i HP left.\n", gm.playerCurrentHP);
         refresh();
         endTurnEffects();
     }
@@ -125,7 +125,7 @@ int burnTimer = 0;
         case 'A':
             printw("You attack the enemy for %i damage.\n", player.attack);
             refresh();
-            currentCombatEnemyCurrentHP -= player.attack;
+            gm.currentCombatEnemyCurrentHP -= player.attack;
             playerAction = 'A';
             break;
 
@@ -226,7 +226,7 @@ int burnTimer = 0;
 
         printw(" damage!\n");
         refresh();
-        currentCombatEnemyCurrentHP -= gm.equippedAbilities[chosenAbility].amount;
+        gm.currentCombatEnemyCurrentHP -= gm.equippedAbilities[chosenAbility].amount;
     }
 
     void combat::abilityDoT(int duration)
@@ -249,14 +249,14 @@ int burnTimer = 0;
         wait(20);
         printw("The enemy has a dead look in his eyes, and seems less affected by his wounds... \n");
         refresh();
-        currentCombatEnemyCurrentHP = currentCombatEnemyCurrentHP + soulScreamAmount;
+        gm.currentCombatEnemyCurrentHP = gm.currentCombatEnemyCurrentHP + soulScreamAmount;
     }
 
     void combat::endTurnEffects()
     {
         if (burnTimer > 0)
         {
-            currentCombatEnemyCurrentHP--;
+            gm.currentCombatEnemyCurrentHP--;
             burnTimer--;
             printw("The enemy %ss! he takes: ", gm.equippedAbilities[chosenAbility].special.c_str()); //i have my questions, but lets keep it this way until it becomes a problem
 
@@ -265,7 +265,7 @@ int burnTimer = 0;
             attroff(COLOR_PAIR(1));
 
             printw(" damage!\n");
-            printw("The enemy has: %i HP left! \n", currentCombatEnemyCurrentHP);
+            printw("The enemy has: %i HP left! \n", gm.currentCombatEnemyCurrentHP);
             refresh();
         }
     }

@@ -11,7 +11,7 @@ void activities::shopEntry()
 
     printw("Welcome to the shop!\n");
     printw("We have these items for sale:\n");
-    printw("You have: %i gold. \n", playerCurrentGold);
+    printw("You have: %i gold. \n", gm.playerCurrentGold);
     refresh();
     util.vectorCreation(buyableItems.size());
 
@@ -74,9 +74,9 @@ void activities::shopEntry()
 
 void activities::canPlayerBuy(int shopChoice, const std::vector<item*>& buyableItems)
 {
-    if (buyableItems[shopChoice]->price <= playerCurrentGold)
+    if (buyableItems[shopChoice]->price <= gm.playerCurrentGold)
     {
-        playerCurrentGold = playerCurrentGold - buyableItems[shopChoice]->price;
+        gm.playerCurrentGold = gm.playerCurrentGold - buyableItems[shopChoice]->price;
         if (valueAndStatConnector.contains(buyableItems[shopChoice]->bonus))
         {
             *valueAndStatConnector[buyableItems[shopChoice]->bonus] = *valueAndStatConnector[buyableItems[shopChoice]->bonus] + buyableItems[shopChoice]->value;
@@ -89,7 +89,7 @@ void activities::canPlayerBuy(int shopChoice, const std::vector<item*>& buyableI
             attroff(COLOR_PAIR(1));
             refresh();
         }
-        printw("You now have: %i gold. \n", playerCurrentGold);
+        printw("You now have: %i gold. \n", gm.playerCurrentGold);
 
         if (buyableItems[shopChoice]->bought.has_value()) {
             buyableItems[shopChoice]->bought = true;

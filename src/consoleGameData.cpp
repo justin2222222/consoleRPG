@@ -2,18 +2,11 @@
 
 std::vector<std::unique_ptr<structSearcher>> gamedataBase;
 
-int playerCurrentHP = 1;
-int playerCurrentGold = 0;
-int currentCombatEnemyCurrentHP = 1;
-
 uint32_t seedStart;
 
 std::vector<action> actions;
-std::vector<item> items;
-std::vector<quest> quests;
 character player;
 
-std::map<std::string, std::function<void()>> locationActions;
 std::map<std::string, int*> valueAndStatConnector;
 std::map < std::string, std::function<void()>> abilityAttributeAssigner;
 std::map<std::string, ability*> abilityAssigner;
@@ -27,12 +20,12 @@ std::string faction;
 void gameDataCreation::gameDataGenerator()
 {
     setupAndUtility util(gm);
-    gamedataBase.reserve(gamedataBase.size() + gm.characters.size()+gm.enemies.size()+gm.locations.size()+items.size());
+    gamedataBase.reserve(gamedataBase.size() + gm.characters.size()+gm.enemies.size()+gm.locations.size()+gm.items.size());
 
     util.addToDataBase<character>(gm.characters);
     util.addToDataBase<enemy>(gm.enemies);
     util.addToDataBase<location>(gm.locations);
-    util.addToDataBase<item>(items);
+    util.addToDataBase<item>(gm.items);
 
     printw("succesfully loaded %zu items to database. \n", gamedataBase.size());
     refresh();
@@ -155,9 +148,9 @@ void gameDataCreation::loadItems()
     json j;
     file >> j;
 
-    items = j.get<std::vector<item>>();
+    gm.items = j.get<std::vector<item>>();
 
-    for (const auto& c : items) {
+    for (const auto& c : gm.items) {
         printw("Succesfully loaded items : %s (bonus type : %i) \n", c.name.c_str(), c.bonus.c_str());
         wait(40);
         refresh();
@@ -176,9 +169,9 @@ void gameDataCreation::loadQuests()
     json j;
     file >> j;
 
-    quests = j.get<std::vector<quest>>();
+    gm.quests = j.get<std::vector<quest>>();
 
-    for (const auto& c : quests) {
+    for (const auto& c : gm.quests) {
         printw("Succesfully loaded quests: %s (quest type: %s) \n", c.name.c_str(), c.type.c_str());
         wait(40);
         refresh();
@@ -186,7 +179,7 @@ void gameDataCreation::loadQuests()
     clear();
     refresh();
 
-    for (auto& ab : quests) {
+    for (auto& ab : gm.quests) {
         questAssigner[ab.name] = &ab;
     }
 }
@@ -264,7 +257,7 @@ void gameDataCreation::setseed()
 
     if(gm.seedValue==11111111)
     {
-        playerCurrentGold = 100000;
+        gm.playerCurrentGold = 100000;
     }
     seedStart = gm.seedValue;
     clear();
@@ -311,12 +304,12 @@ printw:("You chose: %s \n", gm.characters[characterChoiceInt].name.c_str());
         util.unlockAbility(*abilityAssigner[player.startingAbility.value()]);
     }
 
-    playerCurrentHP = player.hpMax;
+    gm.playerCurrentHP = player.hpMax;
 }
 
 void gameDataCreation::locationAction()
 {  
-    locationActions = 
+    gm.locationActions = 
     {
         {"basicCombat", [=]() {combat currentFight(gm); currentFight.basicCombat(); }},
         { "shopEntry", [=]() {activities activity(gm); activity.shopEntry(); }},

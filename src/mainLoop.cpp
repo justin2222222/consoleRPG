@@ -56,9 +56,9 @@ void mainGameLoop::splitOptions(int chosenRoad)
         char chosenOption = util.correctInput(menuStartY);
         printw("You chose option: %c \n", chosenOption);
         
-        if (locationActions.contains(gm.locations[chosenRoad].possibleActions[chosenOption - 'A'].resultOfAction))
+        if (gm.locationActions.contains(gm.locations[chosenRoad].possibleActions[chosenOption - 'A'].resultOfAction))
         {
-            locationActions[gm.locations[chosenRoad].possibleActions[chosenOption - 'A'].resultOfAction](); //execute function tied to string in JSON file
+            gm.locationActions[gm.locations[chosenRoad].possibleActions[chosenOption - 'A'].resultOfAction](); //execute function tied to string in JSON file
         }
         else
         {

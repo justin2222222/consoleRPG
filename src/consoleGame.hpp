@@ -35,11 +35,6 @@
 #include <windows.h>
 #endif
 
-//text colours
-inline const char* RED = "\033[31m";
-inline const char* BLUE = "\033[34m";
-inline const char* RESET = "\033[0m";
-
 struct structSearcher;
 extern std::vector<std::unique_ptr<structSearcher>> gamedataBase;
 
@@ -102,7 +97,6 @@ struct location:public structSearcher
         return name == searchItem;
     }
 };
-extern int proximityCounter;
 
 struct ability :public structSearcher
 {
@@ -183,16 +177,7 @@ inline void from_json(const nlohmann::json& j, item& c) {
 }
 NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(quest, name, description, type, targetAmount, completed, rewardType, rewardAmount)
 
-extern std::map<std::string, std::function<void()>> locationActions;
-extern std::vector<item> items;
-
-extern std::vector<quest> quests;
-
 extern character player;
-
-extern int playerCurrentHP;
-extern int playerCurrentGold;
-extern int currentCombatEnemyCurrentHP;
 
 extern int shopChoiceInt;
 
@@ -250,6 +235,12 @@ public:
     std::vector<enemy> enemies;
     std::vector<character> characters;
     std::vector<location> locations;
+    int proximityCounter;
+
+    std::map<std::string, std::function<void()>> locationActions;
+    std::vector<item> items;
+
+    std::vector<quest> quests;
 
     std::vector<ability> abilities;
     std::vector<ability> knownAbilities;
@@ -262,6 +253,11 @@ public:
     std::string currentRegion;
     std::vector<enemy*> availableEnemies;
     enemy currentCombatEnemy;
+
+    int playerCurrentHP = 1;
+    int playerCurrentGold = 0;
+    int currentCombatEnemyCurrentHP = 1;
+
 
     float soulCounter = 0;
 
