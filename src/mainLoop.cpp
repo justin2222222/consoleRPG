@@ -41,7 +41,7 @@ void mainGameLoop::splitOptions(int chosenRoad)
         }
 
         setupAndUtility util(gm);
-
+        printw("%s", gm.locations[chosenRoad].description.c_str());
         printw("What do you want to do?\n");
 
         util.vectorCreation(gm.locations[chosenRoad].possibleActions.size());

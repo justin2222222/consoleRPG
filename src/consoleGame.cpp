@@ -1,5 +1,22 @@
 #include "consoleGame.hpp"
 
+#define MAX_LINES 41
+#define MAX_COLS  160
+
+void enforce_max_size(void) {
+    int current_lines = LINES;
+    int current_cols = COLS;
+
+    int target_lines = (current_lines > MAX_LINES) ? MAX_LINES : current_lines;
+    int target_cols = (current_cols > MAX_COLS) ? MAX_COLS : current_cols;
+
+    if (current_lines > MAX_LINES || current_cols > MAX_COLS) {
+        // Request pdcurses to resize terminal buffer/window
+        resize_term(target_lines, target_cols);
+        clear();
+    }
+}
+
 int main()
 {
     setlocale(LC_ALL, "");
@@ -18,6 +35,9 @@ int main()
     keypad(stdscr, TRUE);
     nodelay(stdscr, TRUE);
     curs_set(0);
+
+    enforce_max_size();
+
     if (has_colors()) {
         start_color();
         use_default_colors();
@@ -37,6 +57,9 @@ int main()
     gameManager manager;
     setupAndUtility util(manager);
     manager.startGame();
+
     endwin();
     return 0;
 }
+
+

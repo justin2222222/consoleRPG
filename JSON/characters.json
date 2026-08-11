@@ -1,5 +1,11 @@
 [
   {
+    "name": "Wizard",
+    "hpMax": 5,
+    "attack": 2,
+    "startingAbility": "fireball"
+  },
+  {
     "name": "Rogue",
     "hpMax": 10,
     "attack": 5
@@ -20,15 +26,14 @@
     "attack": 6.66
   },
   {
-    "name": "Wizard",
-    "hpMax": 5,
-    "attack": 2,
-    "startingAbility": "fireball"
-  },
-  {
     "name": "Necroscreamer",
     "hpMax": 2,
     "attack": 60,
     "startingAbility": "Power of the Soul scream"
+  },
+  {
+    "name": "Knight",
+    "hpMax": 14,
+    "attack": 3
   }
 ]

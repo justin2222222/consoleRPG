@@ -113,7 +113,7 @@ void activities::leaveFunction()
     gm.leaving = true;
 }
 
-void activities::getQuest()
+void activities::getQuest(quest questName)
 {
-
+    gm.activeQuests.push_back(questName);
 }

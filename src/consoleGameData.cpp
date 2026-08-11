@@ -176,12 +176,11 @@ void gameDataCreation::loadQuests()
         wait(40);
         refresh();
     }
-    clear();
-    refresh();
-
     for (auto& ab : gm.quests) {
         questAssigner[ab.name] = &ab;
     }
+    clear();
+    refresh();
 }
 
 
@@ -202,7 +201,7 @@ void gameDataCreation::setseed()
     std::vector<sprite> walkAnimation;
     for (int x = 0; x < 8; ++x) {
         walkAnimation.push_back(
-            spriteDraw.loadPNG("graphics/knightFrames.png", x, 0, 16, 16)
+            spriteDraw.loadPNG("graphics/WizardFrames.png", x, 0, 16, 16)
         );
     }
     refresh();
@@ -271,11 +270,20 @@ void gameDataCreation::setClass()
     util.vectorCreation(gm.characters.size());
     printw("Choose a character:\n");
 
-    int menuStartY, dummyX;
-    getyx(stdscr, menuStartY, dummyX);
+    int menuStartY, menuStartX;
+    getyx(stdscr, menuStartY, menuStartX);
+
+    std::vector<int> currentMenuYposition{ 0 };
+
+    drawing spriteDraw;
 
     for (int i = 0; i < gm.charPossibilities.size(); i++)
     {
+        int currentY, currentX;
+        getyx(stdscr, currentY, currentX);
+        printw("%i", currentY);
+        currentMenuYposition.push_back(currentY);
+
         printw("%c. %s", gm.charPossibilities[i], gm.characters[i].name.c_str());
 
         attron(COLOR_PAIR((COLOR_RED * 16) + COLOR_BLACK + 1));
@@ -287,14 +295,28 @@ void gameDataCreation::setClass()
 
         printw("]\n");
         attroff(COLOR_PAIR((COLOR_BLUE * 16) + COLOR_BLACK + 1));
+
+        std::string currentCharacter = "graphics/" + gm.characters[i].name + "Frames.png";
+
+        if (std::filesystem::exists(currentCharacter))
+        {
+            spriteDraw.drawSprite( 0, currentY + 1, spriteDraw.loadPNG(currentCharacter, 0, 0, 16, 16));
+            printw("\n");
+        }
+        else
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                printw("\n");
+            }
+        }
     }
     refresh();
-
-    char playerChoice = util.correctInput(menuStartY);
+    char playerChoice = util.correctInput(menuStartY, {}, 9);
 
     int characterChoiceInt = static_cast<int>(playerChoice) - 'A';
 
-printw:("You chose: %s \n", gm.characters[characterChoiceInt].name.c_str());
+    printw("You chose: %s \n", gm.characters[characterChoiceInt].name.c_str());
     refresh();
 
     player = gm.characters[characterChoiceInt];
@@ -314,7 +336,7 @@ void gameDataCreation::locationAction()
         {"basicCombat", [=]() {combat currentFight(gm); currentFight.basicCombat(); }},
         { "shopEntry", [=]() {activities activity(gm); activity.shopEntry(); }},
         {"leave", [=]() {activities activity(gm); activity.leaveFunction(); }},
-        {"getQuest", [=]() {activities activity(gm); activity.getQuest(); }}
+        {"getQuest", [=]() {activities activity(gm); activity.getQuest(gm.currentLocationQuests); }}
     };
 }
 

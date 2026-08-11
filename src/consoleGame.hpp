@@ -29,6 +29,7 @@
 #include <memory>
 #include <variant>
 #include <map>
+#include <filesystem>
 
 #ifdef _WIN32
 #define NOMINMAX
@@ -241,6 +242,8 @@ public:
     std::vector<item> items;
 
     std::vector<quest> quests;
+    std::vector<quest> activeQuests;
+    quest currentLocationQuests;
 
     std::vector<ability> abilities;
     std::vector<ability> knownAbilities;
@@ -272,7 +275,7 @@ public:
     setupAndUtility(gameManager& manager) : gm(manager) {}
 
     void vectorCreation(size_t);
-    char correctInput(int menuStartY, std::function<void()> onRender = nullptr);
+    char correctInput(int menuStartY, std::function<void()> onRender = nullptr, std::optional<int> answerLength = 1);
     void printAscii(const std::string& fileName);
     void yesOrNoFunction();
     int seedIteration(int divisionAmount);
@@ -374,7 +377,7 @@ public:
     void shopEntry();
     void canPlayerBuy(int shopChoice, const std::vector<item*>& buyableItems);
     void leaveFunction();
-    void getQuest();
+    void getQuest(quest questName);
 private:
     gameManager& gm;
 };

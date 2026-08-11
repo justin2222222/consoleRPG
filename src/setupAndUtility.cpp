@@ -36,7 +36,7 @@ void setupAndUtility::vectorCreation(size_t amountOfChoices)
     }
 }
 
-char  setupAndUtility::correctInput(int menuStartY, std::function<void()> onRender)
+char  setupAndUtility::correctInput(int menuStartY, std::function<void()> onRender, std::optional<int> answerLength)
 {
     bool succesfulInput = false;
     while (true)
@@ -62,12 +62,15 @@ char  setupAndUtility::correctInput(int menuStartY, std::function<void()> onRend
 
             int row = event.y - menuStartY;
 
-            if (row >= 0 && row < gm.charPossibilities.size())
+            int maxRows = gm.charPossibilities.size() * answerLength.value();;
+
+            if (row >= 0 && row < maxRows)
             {
                 timeout(-1);
                 clear();
                 refresh();
-                return gm.charPossibilities[row];
+                int answer = row / answerLength.value();
+                return gm.charPossibilities[answer];
             }
         }
 
